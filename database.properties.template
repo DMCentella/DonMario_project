@@ -1,0 +1,17 @@
+# Configuración de Base de Datos
+# Copia este archivo como 'database.properties' y actualiza con tus credenciales
+
+# Configuración MySQL
+db.driver=com.mysql.cj.jdbc.Driver
+db.url=jdbc:mysql://localhost:3306/donmario
+db.username=root
+db.password=TU_CONTRASEÑA_AQUI
+
+# Configuración de Pool de Conexiones (opcional)
+db.pool.initialSize=5
+db.pool.maxTotal=10
+db.pool.maxIdle=5
+db.pool.minIdle=2
+
+# Configuración de Timezone
+db.serverTimezone=America/Lima

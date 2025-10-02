@@ -20,48 +20,54 @@ import com.donmario.interfaces.InterfaceDistrito;
 @WebServlet("/ServletDistrito")
 public class ServletDistrito extends HttpServlet {
 	private static final long serialVersionUID = 1L;
-      DaoFactory fabrica = DaoFactory.getDaoFactory(DaoFactory.MYSQL);
-    /**
-     * @see HttpServlet#HttpServlet()
-     */
-    public ServletDistrito() {
-        super();
-        // TODO Auto-generated constructor stub
-    }
+	DaoFactory fabrica = DaoFactory.getDaoFactory(DaoFactory.MYSQL);
 
 	/**
-	 * @see HttpServlet#service(HttpServletRequest request, HttpServletResponse response)
+	 * @see HttpServlet#HttpServlet()
 	 */
-	protected void service(HttpServletRequest request, HttpServletResponse response){
+	public ServletDistrito() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
+	/**
+	 * @see HttpServlet#service(HttpServletRequest request, HttpServletResponse
+	 *      response)
+	 */
+	protected void service(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 		// TODO Auto-generated method stub
 		String accion = request.getParameter("accion");
-		if(accion != null) {
-			switch(accion) {
-			case "crear" : crear(request,response);
-			break;
-			case "eliminar" : eliminar(request,response);
-			break;
-			case "editar" : editar(request,response);
-			break;
-			case "actualizar": actualizar(request,response);
-			break;
+		if (accion != null) {
+			switch (accion) {
+				case "crear":
+					crear(request, response);
+					break;
+				case "eliminar":
+					eliminar(request, response);
+					break;
+				case "editar":
+					editar(request, response);
+					break;
+				case "actualizar":
+					actualizar(request, response);
+					break;
 			}
-		}
-		else {
-			listarDistrito(request,response);
+		} else {
+			listarDistrito(request, response);
 		}
 	}
 
 	private void actualizar(HttpServletRequest request, HttpServletResponse response) {
 		// TODO Auto-generated method stub
 		try {
-		EntityDistrito ed = new EntityDistrito();
-		ed.setDistrito(Integer.parseInt(request.getParameter("distrito_id")));
-		ed.setNombre(request.getParameter("nombre"));
-		InterfaceDistrito id = fabrica.getDistrito();
-		id.actualizarDistrito(ed);
-		listarDistrito(request, response);
-		}catch(Exception e) {
+			EntityDistrito ed = new EntityDistrito();
+			ed.setDistrito(Integer.parseInt(request.getParameter("distrito_id")));
+			ed.setNombre(request.getParameter("nombre"));
+			InterfaceDistrito id = fabrica.getDistrito();
+			id.actualizarDistrito(ed);
+			listarDistrito(request, response);
+		} catch (Exception e) {
 			System.out.print("hubo un problema con ServletDistrito.actualizar()");
 		}
 	}
@@ -69,11 +75,11 @@ public class ServletDistrito extends HttpServlet {
 	private void editar(HttpServletRequest request, HttpServletResponse response) {
 		// TODO Auto-generated method stub
 		try {
-		InterfaceDistrito id = fabrica.getDistrito();
-		EntityDistrito ed =  id.editarDistrito(Integer.parseInt(request.getParameter("idEditar")));
-		request.setAttribute("distrito", ed);
-		request.getRequestDispatcher("Editar-Distrito.jsp").forward(request, response);
-		}catch(Exception e) {
+			InterfaceDistrito id = fabrica.getDistrito();
+			EntityDistrito ed = id.editarDistrito(Integer.parseInt(request.getParameter("idEditar")));
+			request.setAttribute("distrito", ed);
+			request.getRequestDispatcher("Editar-Distrito.jsp").forward(request, response);
+		} catch (Exception e) {
 			System.out.print("Hubo un problema con ServletDistrito.editar()");
 		}
 	}
@@ -83,9 +89,8 @@ public class ServletDistrito extends HttpServlet {
 		try {
 			InterfaceDistrito id = fabrica.getDistrito();
 			id.eliminarDistrito(Integer.parseInt(request.getParameter("idEliminar")));
-			listarDistrito(request,response);
-		}
-		catch(Exception e) {
+			listarDistrito(request, response);
+		} catch (Exception e) {
 			System.out.print("Hubo un problema con ServletDistrito.eliminar()");
 		}
 	}
@@ -93,16 +98,16 @@ public class ServletDistrito extends HttpServlet {
 	private void listarDistrito(HttpServletRequest request, HttpServletResponse response) {
 		// TODO Auto-generated method stub
 		try {
-		HttpSession session = request.getSession();
-		InterfaceDistrito id = fabrica.getDistrito();
-		ArrayList<EntityDistrito> ld = id.recuperarDistrito();
-		session.setAttribute("distritos", ld);
-		String pagina = (String)session.getAttribute("pagina");
-		request.getRequestDispatcher(pagina).forward(request, response);
-		}catch(Exception e) {
+			HttpSession session = request.getSession();
+			InterfaceDistrito id = fabrica.getDistrito();
+			ArrayList<EntityDistrito> ld = id.recuperarDistrito();
+			session.setAttribute("distritos", ld);
+			String pagina = (String) session.getAttribute("pagina");
+			request.getRequestDispatcher(pagina).forward(request, response);
+		} catch (Exception e) {
 			System.out.print("Hubo un problema con ServletDistrito.listarDistrito()");
 		}
-		}
+	}
 
 	private void crear(HttpServletRequest request, HttpServletResponse response) {
 		// TODO Auto-generated method stub
@@ -110,7 +115,7 @@ public class ServletDistrito extends HttpServlet {
 		ed.setNombre(request.getParameter("nombre"));
 		InterfaceDistrito id = fabrica.getDistrito();
 		id.crearDistrito(ed);
-		listarDistrito(request,response);
+		listarDistrito(request, response);
 	}
 
 }

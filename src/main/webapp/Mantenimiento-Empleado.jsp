@@ -1,6 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="pagina" value="Mantenimiento-Empleado.jsp" scope="session"/>
 <c:if test="${sessionScope.load==null}">
 <c:set var="load" value="1" scope="session"/>
